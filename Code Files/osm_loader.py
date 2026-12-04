@@ -36,14 +36,14 @@ def find_intersection_lon_lat(G, street_a: str, street_b: str):
     return (node["x"], node["y"])
 
 # Load a wide graph containing the four boundary streets using OpenStreetMap-based coordinates
-wide_bbox = (-118.58, 34.19, -118.49, 34.26)
+wide_bbox = (-118.59, 34.20, -118.49, 34.25)
 G_wide = ox.graph_from_bbox(wide_bbox, network_type="drive")
 
 # Find the four corner intersections of the four boundary streets
-nw_corner = find_intersection_lon_lat(G_wide, "Lassen", "Winnetka")
+nw_corner = find_intersection_lon_lat(G_wide, "Lassen", "Mason")
 ne_corner = find_intersection_lon_lat(G_wide, "Lassen", "Balboa")
-se_corner = find_intersection_lon_lat(G_wide, "Sherman Way", "Balboa")
-sw_corner = find_intersection_lon_lat(G_wide, "Sherman Way", "Winnetka")
+se_corner = find_intersection_lon_lat(G_wide, "Saticoy", "Balboa")
+sw_corner = find_intersection_lon_lat(G_wide, "Saticoy", "Mason")
 
 # Establish array of corners
 corners_lon_lat = [nw_corner, ne_corner, se_corner, sw_corner]
