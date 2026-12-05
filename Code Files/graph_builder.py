@@ -6,11 +6,6 @@ from shapely.geometry import Point
 
 from osm_loader import build_region_graph
 
-# Coordinates for Dignity Health Medical Center (18300 Roscoe Blvd)
-HOSPITAL_NODE_ID = "dignity_health"
-HOSPITAL_LON = -118.533892
-HOSPITAL_LAT = 34.220009
-
 # Define function for adding node (for representing medical center)
 def add_node(
     G: nx.MultiDiGraph,
@@ -59,19 +54,39 @@ def add_node(
 
 # Define function for assembling graph with nodes representing medical centers included
 def build_simulation_graph() -> nx.MultiDiGraph:
-    current_graph = build_region_graph()
-    return add_node(
-        current_graph,
-        node_id=HOSPITAL_NODE_ID,
-        lon=HOSPITAL_LON,
-        lat=HOSPITAL_LAT,
+    G_current = build_region_graph()
+
+    G_current = add_node(
+        G_current,
+        node_id="dignity_health_medical_center",
+        lon=-118.533892,
+        lat=34.220009,
         name="Dignity Health Medical Center",
         node_type="medical center"
     )
+
+    G_current = add_node(
+        G_current,
+        node_id="valley_urgent_care",
+        lon=-118.536386,
+        lat=34.240198,
+        name="Valley Urgent Care",
+        node_type="medical center"
+    )
+
+    G_current = add_node(
+        G_current,
+        node_id="exer_urgent_care",
+        lon=-118.555181,
+        lat=34.234237,
+        name="Exer Urgent Care",
+        node_type="medical center"
+    )
+
+    return G_current
 
 # Define importable simulation graph
 if __name__ == "__main__":
     G_sim = build_simulation_graph()
     print(f"Number of current nodes in graph: {len(G_sim.nodes)}")
     print(f"Number of current edges in graph: {len(G_sim.edges)}")
-
