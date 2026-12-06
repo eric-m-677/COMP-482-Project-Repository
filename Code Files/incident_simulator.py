@@ -28,6 +28,18 @@ def add_incident_node(
     generator = rng if rng is not None else random
     G_new = G.copy()
 
+    # Determine unique random severity score (1..100) not already used for simulating triage
+    used_severities = {
+        data["severity"]
+        for _, data in G_new.nodes(data=True)
+        if data.get("node_type") == node_type and "severity" in data
+    }
+    available_severities = [score for score in range(1, 101) if score not in used_severities]
+    # Validate accordingly with assumption that there will never be over 100 simultaneous incidents
+    if not available_severities:
+        raise ValueError("All severity scores already assigned.")
+    severity = int(generator.choice(available_severities))
+
     # Generate unique attribute for new node
     node_id = generate_incident_node_id(G_new)
 
@@ -47,7 +59,8 @@ def add_incident_node(
         y=lat,
         name=name,
         address=address,
-        node_type=node_type
+        node_type=node_type,
+        severity=severity
     )
 
     # Determine distance between node being added and nearest existing graph node
