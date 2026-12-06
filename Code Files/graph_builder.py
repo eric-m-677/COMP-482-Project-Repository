@@ -18,7 +18,7 @@ def add_node(
 ) -> nx.MultiDiGraph:
     G_new = G.copy()
 
-    # Define nearest existing street graph node using coordinates
+    # Define nearest existing graph node using coordinates
     nearest_node = ox.distance.nearest_nodes(G_new, X=lon, Y=lat)
 
     # Add node
@@ -31,7 +31,7 @@ def add_node(
         node_type=node_type
     )
 
-    # Determine distance between node being added and nearest existing street node
+    # Determine distance between node being added and nearest existing graph node
     dist = ox.distance.great_circle(
         lat,
         lon,
@@ -39,7 +39,7 @@ def add_node(
         G_new.nodes[nearest_node]["x"]
     )
 
-    # Define edge attributes for introducing new edges to connect new node to nearest existing street node
+    # Define edge attributes for introducing new edges to connect new node to nearest existing graph node
     edge_attrs = {
         "length": float(dist),
         "highway": "service",
