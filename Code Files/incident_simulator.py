@@ -22,7 +22,7 @@ def add_incident_node(
     G: nx.MultiDiGraph,
     name: str = "Incident Site",
     address: str = "",
-    node_type: str = "incident",
+    node_type: str = "incident site",
     rng: random.Random | None = None,
 ) -> nx.MultiDiGraph:
     generator = rng if rng is not None else random
