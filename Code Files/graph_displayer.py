@@ -4,7 +4,23 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from graph_builder import build_simulation_graph
 
-def display_graph(G):
+# Define function for finding segment of shortest length between nodes
+def get_shortest_segment(G, u, v):
+    candidate_edges = G.get_edge_data(u, v)
+    if not candidate_edges:
+        return None
+    smallest_length = float("inf")
+    for attrs in candidate_edges.values():
+        length = attrs.get("length")
+        if length is not None and float(length) < smallest_length:
+            smallest_length = float(length)
+
+    u_data = G.nodes[u]
+    v_data = G.nodes[v]
+    return [(u_data["x"], u_data["y"]), (v_data["x"], v_data["y"])]
+
+# Define function for generating graph display
+def display_graph(G, shortest_path=None):
     fig, ax = plt.subplots(figsize=(8, 8))
     segments = []
     # Use edges to draw dark gray edge labels that represent distance (in meters)
@@ -28,7 +44,26 @@ def display_graph(G):
         )
 
     # Draw all edges in dark gray
-    ax.add_collection(LineCollection(segments, colors="dimgray", linewidths=0.6))
+    ax.add_collection(LineCollection(segments, colors="dimgray", linewidths=0.6, zorder=1))
+
+    # Highlight shortest path edges in green
+    if shortest_path and len(shortest_path) >= 2:
+        path_segments = []
+        for u, v in zip(shortest_path[:-1], shortest_path[1:]):
+            if u in G and v in G:
+                segment = get_shortest_segment(G, u, v)
+                if segment is not None:
+                    path_segments.append(segment)
+
+        if path_segments:
+            ax.add_collection(
+                LineCollection(
+                    path_segments,
+                    colors="green",
+                    linewidths=2.4,
+                    zorder=5
+                )
+            )
 
     # Categorize nodes
     street_x, street_y = [], []
