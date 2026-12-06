@@ -1,8 +1,7 @@
-import unittest
+# Implementation for Bellman-Ford algorithm
 
+import networkx as nx
 from shapely.geometry import Polygon
-
-from dijkstras_algorithm_polygon import build_path
 
 def polygon_to_graph(polygon):
     """Convert a polygon boundary into a directed weighted graph.
@@ -36,6 +35,23 @@ def polygon_to_graph(polygon):
         graph[current_vertex].append((next_vertex, weight))
 
     return graph, coordinates
+
+def MultiDiGraph_to_graph(G, weight="length"):
+    """Convert MultiDiGraph into weighted graph.
+    
+    Each node gets a list of pairs of neighboring nodes and edge weights
+    for roads leading outward. If two nodes are connected by multiple
+    directed edges, then every edge is kept."""
+
+    graph = {node: [] for node in G.nodes}
+
+    for u, v, _, data in G.edges(keys=True, data=True):
+        edge_weight = data.get(weight)
+        if edge_weight is None:
+            continue
+        graph[u].append((v, float(edge_weight)))
+
+    return graph
 
 def bellman_ford(graph, start):
     """
@@ -75,6 +91,25 @@ def bellman_ford(graph, start):
             if distances[node] != float("inf") and distances[node] + weight < distances[neighbor]:
                 raise ValueError("ERROR: Graph contains negative-weight cycle")
     return distances, previous
+
+def build_path(previous, start, destination):
+    """Rebuild shortest path from start to destination"""
+    if destination not in previous:
+        return []
+
+    path = []
+    current_node = destination
+
+    while current_node is not None:
+        path.append(current_node)
+        current_node = previous.get(current_node)
+
+    path.reverse()
+
+    if not path or path[0] != start:
+        return []
+
+    return path
 
 def main():
     """
