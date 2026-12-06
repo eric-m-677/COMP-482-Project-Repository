@@ -2,6 +2,7 @@
 
 import heapq
 import math
+import networkx as nx
 
 from shapely.geometry import Polygon
 
@@ -45,6 +46,9 @@ def dijkstra(graph, start):
 
 def build_path(previous, start, destination):
     """Rebuild the shortest path from start to destination."""
+    if destination not in previous:
+        return []
+    
     path = []
     current_node = destination
 
@@ -59,6 +63,33 @@ def build_path(previous, start, destination):
 
     return path
 
+def MultiDiGraph_to_graph(G, weight_attr="length"):
+    """Convert MultiDiGraph into weighted graph.
+    
+    Each node gets a list of pairs of neighboring nodes and edge weights
+    for roads leading outward. The shortest valid distance is kept
+    if there are multiple road edges between the same two nodes."""
+
+    graph = {node: [] for node in G.nodes}
+
+    for u in G.nodes:
+        shortest_edge_weights = {}
+
+        for _, v, data in G.out_edges(u, data=True):
+            weight = data.get(weight_attr)
+            if weight is None:
+                continue
+
+            weight = float(weight)
+            if math.isnan(weight) or weight < 0:
+                continue
+
+            if v not in shortest_edge_weights or weight < shortest_edge_weights[v]:
+                shortest_edge_weights[v] = weight
+
+        graph[u] = [(neighbor, weight) for neighbor, weight in shortest_edge_weights.items()]
+
+    return graph
 
 def polygon_to_graph(polygon):
     """Convert a polygon boundary into an undirected weighted graph.
