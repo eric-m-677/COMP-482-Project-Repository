@@ -135,7 +135,7 @@ if __name__ == "__main__":
     )
     print(f"Shortest path distance (Dijkstra algorithm): {dijkstra_shortest_distance:.2f} meters")
 
-    display_graph(G_ten, shortest_path=dijkstra_shortest_path)
+    display_graph(G_ten, shortest_path=dijkstra_shortest_path, path_distance=dijkstra_shortest_distance)
 
     bellman_ford_shortest_distance, bellman_ford_shortest_path = find_shortest_path_to_incident_bellman_ford(
         G_ten,
@@ -144,5 +144,5 @@ if __name__ == "__main__":
     )
     print(f"Shortest path distance (Bellman-Ford algorithm): {bellman_ford_shortest_distance:.2f} meters")
 
-    display_graph(G_ten, shortest_path=bellman_ford_shortest_path)
+    display_graph(G_ten, shortest_path=bellman_ford_shortest_path, path_distance=bellman_ford_shortest_distance)
 
