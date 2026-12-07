@@ -1,26 +1,41 @@
 # Displaying graph used for applying algorithms
 
+import math
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from graph_builder import build_simulation_graph
 
 # Define function for finding segment of shortest length between nodes
 def get_shortest_segment(G, u, v):
+    if u not in G or v not in G:
+        return None
+    
     candidate_edges = G.get_edge_data(u, v)
     if not candidate_edges:
         return None
-    smallest_length = float("inf")
-    for attrs in candidate_edges.values():
-        length = attrs.get("length")
-        if length is not None and float(length) < smallest_length:
-            smallest_length = float(length)
+
+    valid_edges = [
+        attrs for attrs in candidate_edges.values()
+        if attrs.get("length") is not None
+    ]
+    if not valid_edges:
+        return None
+
+    shortest_edge = min(
+        valid_edges,
+        key=lambda attrs: float(attrs["length"])
+    )
+
+    if math.isinf(float(shortest_edge["length"])):
+        return None
 
     u_data = G.nodes[u]
     v_data = G.nodes[v]
-    return [(u_data["x"], u_data["y"]), (v_data["x"], v_data["y"])]
+    
+    return [(float(u_data["x"]), float(u_data["y"])), (float(v_data["x"]), float(v_data["y"]))]
 
 # Define function for generating graph display
-def display_graph(G, shortest_path=None):
+def display_graph(G, shortest_path=None, path_distance=None):
     fig, ax = plt.subplots(figsize=(8, 8))
     segments = []
     # Use edges to draw dark gray edge labels that represent distance (in meters)
@@ -47,6 +62,7 @@ def display_graph(G, shortest_path=None):
     ax.add_collection(LineCollection(segments, colors="dimgray", linewidths=0.6, zorder=1))
 
     # Highlight shortest path edges in green
+    path_drawn = False
     if shortest_path and len(shortest_path) >= 2:
         path_segments = []
         for u, v in zip(shortest_path[:-1], shortest_path[1:]):
@@ -64,6 +80,13 @@ def display_graph(G, shortest_path=None):
                     zorder=5
                 )
             )
+            path_drawn = True
+
+    is_unreachable = (
+        (path_distance is not None and math.isinf(path_distance)) or (shortest_path is not None and (len(shortest_path) == 0 or (len(shortest_path) >= 2 and not path_drawn)))
+    )
+    if is_unreachable:
+        print("No path found (unreachable).")
 
     # Categorize nodes
     street_x, street_y = [], []
