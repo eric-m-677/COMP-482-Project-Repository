@@ -103,7 +103,7 @@ def find_shortest_path_to_incident_bellman_ford(
     return shortest_distance, path
 
 if __name__ == "__main__":
-    G_one = one_incident_scenario(num_incidents=1, seed=None)
+    G_one = one_incident_scenario(num_incidents=1, seed=1)
     display_unsorted_incidents(G_one)
     sorted_incidents = min_heap_sort(G_one)
     display_sorted_incidents(sorted_incidents)
