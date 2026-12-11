@@ -10,6 +10,7 @@ from graph_builder import build_simulation_graph
 from graph_displayer import display_graph
 from incident_simulator import add_incident_node
 from min_heap import IncidentRecord, min_heap_sort
+from unsorted_priority_queue import sort_incidents_with_queue
 
 # Define function for configuring simulation with five incident sites
 def five_incident_scenario(
@@ -44,7 +45,6 @@ def display_unsorted_incidents(G: nx.MultiDiGraph) -> None:
 
 # Define function for displaying incident site severity scores after node sorting using min-heap algorithm
 def display_sorted_incidents(sorted_incidents: list[IncidentRecord]) -> None:
-    print("\nIncident sites sorted using min-heap algorithm based on severity:")
     for rank, incident in enumerate(sorted_incidents, start=1):
         print(
             f"{rank}. {incident['node_id']} ({incident['name']}): "
@@ -105,8 +105,14 @@ def find_shortest_path_to_incident_bellman_ford(
 if __name__ == "__main__":
     G_five = five_incident_scenario(num_incidents=5, seed=1)
     display_unsorted_incidents(G_five)
+    
     sorted_incidents = min_heap_sort(G_five)
+    print("\nIncident sites sorted using min-heap algorithm based on severity:")
     display_sorted_incidents(sorted_incidents)
+    
+    queue_sorted_incidents = sort_incidents_with_queue(G_five)
+    print("\nIncident sites sorted using unsorted priority queue based on severity:")
+    display_sorted_incidents(queue_sorted_incidents)
 
     highest_priority_incident: IncidentRecord = get_highest_priority_incident(sorted_incidents)
     target_incident_node_id = highest_priority_incident["node_id"]
