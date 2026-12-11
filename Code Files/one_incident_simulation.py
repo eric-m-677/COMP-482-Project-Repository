@@ -6,6 +6,7 @@ import networkx as nx
 
 from dijkstras_algorithm_polygon import MultiDiGraph_to_graph as dijkstra_MultiDiGraph_to_graph, build_path as dijkstra_build_path, dijkstra
 from bellman_fords_algorithm import MultiDiGraph_to_graph as bellman_ford_MultiDiGraph_to_graph, build_path as bellman_ford_build_path, bellman_ford
+from breadth_first_search_polygon import MultiDiGraph_to_graph as bfs_MultiDiGraph_to_graph, build_path as bfs_build_path, path_distance as bfs_path_distance, breadth_first_search
 from graph_builder import build_simulation_graph
 from graph_displayer import display_graph
 from incident_simulator import add_incident_node
@@ -102,6 +103,17 @@ def find_shortest_path_to_incident_bellman_ford(
     shortest_distance = distances.get(target_node_id, float("inf"))
     return shortest_distance, path
 
+def find_shortest_path_to_incident_bfs(
+    G: nx.MultiDiGraph,
+    start_node_id: str,
+    target_node_id: str,
+) -> tuple[float, list]:
+    graph = bfs_MultiDiGraph_to_graph(G, weight_attr="length")
+    _, previous = breadth_first_search(graph, start_node_id)
+    path = bfs_build_path(previous, start_node_id, target_node_id)
+    fewest_edges_distance = bfs_path_distance(graph, path)
+    return fewest_edges_distance, path
+
 if __name__ == "__main__":
     G_one = one_incident_scenario(num_incidents=1, seed=1)
     display_unsorted_incidents(G_one)
@@ -151,4 +163,11 @@ if __name__ == "__main__":
     print(f"Shortest path distance (Bellman-Ford algorithm): {bellman_ford_shortest_distance:.2f} meters")
 
     display_graph(G_one, shortest_path=bellman_ford_shortest_path, path_distance=bellman_ford_shortest_distance)
+    
+    bfs_shortest_distance, bfs_shortest_path = find_shortest_path_to_incident_bfs(
+        G_one,
+        nearest_med_id,
+        target_incident_node_id
+    )
+    print(f"Shortest path (in terms of fewest edges) distance (Breadth-First Search algorithm): {bfs_shortest_distance:.2f} meters")
 
