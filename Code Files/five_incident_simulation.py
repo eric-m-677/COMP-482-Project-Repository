@@ -115,7 +115,7 @@ def find_shortest_path_to_incident_bfs(
     return fewest_edges_distance, path
 
 if __name__ == "__main__":
-    G_five = five_incident_scenario(num_incidents=5, seed=1)
+    G_five = five_incident_scenario(num_incidents=5, seed=10)
     display_unsorted_incidents(G_five)
     
     sorted_incidents = min_heap_sort(G_five)
