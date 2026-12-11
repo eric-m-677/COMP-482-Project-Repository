@@ -4,6 +4,10 @@ Lower priority numbers are removed first. For example, priority 1 is removed
 before priority 5.
 """
 
+from typing import Any
+import networkx as nx
+
+IncidentRecord = dict[str, Any]
 
 class UnsortedPriorityQueue:
     """A minimum-priority queue backed by an unsorted list.
@@ -62,6 +66,38 @@ class UnsortedPriorityQueue:
             ),
         )
 
+
+def extract_incident_records(G: nx.MultiDiGraph) -> list[IncidentRecord]:
+    """Collect all incident site nodes together from graph with corresponding attributes to extract incident records."""
+    records: list[IncidentRecord] = []
+    for node_id, data in G.nodes(data=True):
+        if data.get("node_type") == "incident site":
+            records.append(
+                {
+                    "node_id": node_id,
+                    "severity": data.get("severity"),
+                    "name": data.get("name", ""),
+                    "x": data.get("x"),
+                    "y": data.get("y"),
+                }
+            )
+    return records
+
+
+def sort_incidents_with_queue(G: nx.MultiDiGraph) -> list[IncidentRecord]:
+    """Insert incident records into an unsorted priority queue and dequeue by severity."""
+    records = extract_incident_records(G)
+    queue = UnsortedPriorityQueue()
+
+    for record in records:
+        queue.insert(record, priority=int(record["severity"]))
+
+    sorted_records: list[IncidentRecord] = []
+    while not queue.is_empty():
+        incident, _ = queue.dequeue()
+        sorted_records.append(incident)
+
+    return sorted_records
 
 def main():
     queue = UnsortedPriorityQueue()
