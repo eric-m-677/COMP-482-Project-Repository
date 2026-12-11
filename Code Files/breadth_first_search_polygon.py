@@ -61,6 +61,24 @@ def build_path(previous, start, destination):
 
     return path
 
+def path_distance(graph, path):
+    """Sum the edge weights (in meters) for BFS-generated path."""
+    total_distance = 0.0
+
+    for u, v in zip(path[:-1], path[1:]):
+        edge_weight = None
+        for edge in graph[u]:
+            if isinstance(edge, tuple):
+                neighbor, weight = edge[0], edge[1]
+                if neighbor == v and weight is not None:
+                    weight = float(weight)
+                    if not math.isnan(weight) and weight >= 0:
+                        if edge_weight is None or weight < edge_weight:
+                            edge_weight = weight
+
+        total_distance += edge_weight
+
+    return total_distance
 
 def MultiDiGraph_to_graph(G, weight_attr="length"):
     """Convert a NetworkX MultiDiGraph into a directed adjacency list.
