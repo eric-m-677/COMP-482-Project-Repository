@@ -9,6 +9,7 @@ Install Python packages if not already installed. The necessary Python packages 
 - networkx
 - shapely
 - osmnx\
+
 Run the first project simulation program (of which there are three) by running the following command in Terminal (or equivalent application):\
 python3 one_incident_simulation.py\
 Run the second project simulation program by running the following command in Terminal:\
