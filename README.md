@@ -5,10 +5,10 @@
 #### Instructions to run project software:
 Install Python if not already installed. Python installation can be done through Homebrew.\
 Navigate to the project software directory (which is called Code Files).\
-Install Python packages if not already installed. The necessary Python packages including the following:\
+Install Python packages if not already installed. The necessary Python packages including the following:
 - networkx
 - shapely
-- osmnx
+- osmnx\
 Run the first project simulation program (of which there are three) by running the following command in Terminal (or equivalent application):\
 python3 one_incident_simulation.py\
 Run the second project simulation program by running the following command in Terminal:\
