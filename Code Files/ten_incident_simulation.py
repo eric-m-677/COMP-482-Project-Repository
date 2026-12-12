@@ -81,6 +81,7 @@ def find_nearest_medical_center(
 
     return nearest_medical_center_id, nearest_medical_center_data, min_dist
 
+# Define function for finding shortest-path using Dijkstra algorithm
 def find_shortest_path_to_incident_dijkstra(
     G: nx.MultiDiGraph,
     start_node_id: str,
@@ -92,6 +93,7 @@ def find_shortest_path_to_incident_dijkstra(
     shortest_distance = distances.get(target_node_id, float("inf"))
     return shortest_distance, path
 
+# Define function for finding shortest-path using Bellman-Ford algorithm
 def find_shortest_path_to_incident_bellman_ford(
     G: nx.MultiDiGraph,
     start_node_id: str,
@@ -103,6 +105,7 @@ def find_shortest_path_to_incident_bellman_ford(
     shortest_distance = distances.get(target_node_id, float("inf"))
     return shortest_distance, path
 
+# Define function for finding shortest-path using Breadth-First Search algorithm (fewest-edges basis)
 def find_shortest_path_to_incident_bfs(
     G: nx.MultiDiGraph,
     start_node_id: str,
